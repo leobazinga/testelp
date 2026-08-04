@@ -177,6 +177,32 @@ a {
   color: var(--text);
 }
 
+.nav-links a,
+.nav-cta {
+  position: relative;
+  overflow: hidden;
+}
+
+.nav-links a::after,
+.nav-cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 0%, rgba(88, 199, 255, 0.18) 45%, rgba(255, 255, 255, 0.28) 50%, rgba(13, 107, 255, 0.2) 55%, transparent 100%);
+  transform: translateX(-120%);
+  transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.nav-links a:hover::after,
+.nav-cta:hover::after {
+  transform: translateX(120%);
+}
+
+.nav-links a:hover {
+  color: var(--cyan);
+}
+
 .nav-cta {
   padding: 12px 18px;
   border: 1px solid rgba(215, 255, 116, 0.24);
@@ -185,6 +211,12 @@ a {
   font-size: 0.92rem;
   font-weight: 900;
   background: rgba(215, 255, 116, 0.055);
+}
+
+.nav-cta:hover {
+  border-color: rgba(88, 199, 255, 0.36);
+  color: #f6fbff;
+  background: rgba(88, 199, 255, 0.08);
 }
 
 .hero {
@@ -1543,6 +1575,17 @@ h3 {
 .price-card {
   padding: 24px;
   background: radial-gradient(circle at 50% 0%, rgba(13, 107, 255, 0.13), transparent 38%), var(--card-strong);
+}
+
+.offer-grid .price-card {
+  height: 100%;
+  min-height: 400px;
+  display: flex;
+  flex-direction: column;
+}
+
+.offer-grid .price-card .button {
+  margin-top: auto;
 }
 
 .price-card strong {

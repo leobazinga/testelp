@@ -73,6 +73,24 @@ window.addEventListener("scroll", updateScrollBlur, { passive: true });
 window.addEventListener("resize", updateScrollBlur);
 updateScrollBlur();
 
+let lenis;
+
+if (window.Lenis) {
+  lenis = new Lenis({
+    smoothWheel: true,
+    lerp: 0.055,
+    wheelMultiplier: 0.82,
+    touchMultiplier: 1.2,
+    syncTouch: false,
+    autoRaf: true,
+  });
+
+  lenis.on("scroll", () => {
+    updateScrollBlur();
+    if (window.AOS) AOS.refresh();
+  });
+}
+
 const revealElements = document.querySelectorAll(".section-reveal");
 
 const revealObserver = new IntersectionObserver(
